@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" role="img" aria-label="A&amp;A Techno Solutions logo">
+  <path d="M8 72 43 10 76 72H58L43 43 27 72Z" fill="#0b2854"/>
+  <path d="M61 72 92 18 116 72H99L92 54 82 72Z" fill="#174b91"/>
+  <path d="M7 78Q45 92 92 5" fill="none" stroke="#f47716" stroke-width="7" stroke-linecap="round"/>
+  <path d="M47 72 58 72" stroke="#f47716" stroke-width="5"/>
+  <circle cx="91" cy="12" r="4" fill="#f47716"/>
+  <circle cx="103" cy="7" r="3" fill="#174b91"/>
+</svg>

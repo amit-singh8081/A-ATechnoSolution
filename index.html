@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A&A Techno Solutions — Scanning & Digitization, IT Support, Cloud Services, Software Solutions and Technology Consulting.">
+  <meta name="theme-color" content="#0b2854">
+  <title>A&A Techno Solutions | Innovative Technology. Better Tomorrow.</title>
+  <style>
+    :root{--navy:#0b2854;--blue:#174b91;--orange:#f47716;--ink:#17243a;--muted:#64748b;--paper:#f6f8fc;--white:#fff;--line:#e5eaf2;--shadow:0 18px 50px rgba(11,40,84,.10)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}.container{width:min(1160px,calc(100% - 40px));margin:auto}
+    .topbar{background:#071d3e;color:#dbe7fb;font-size:13px;padding:8px 0}.topbar .container{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;min-width:230px}.brand svg{width:58px;height:48px;flex:none}.brand-name{font-weight:900;letter-spacing:.3px;color:var(--navy);font-size:17px;line-height:1.08}.brand-name span{display:block;color:var(--orange);font-size:12px;letter-spacing:2.3px;margin-top:5px}.navlinks{display:flex;align-items:center;gap:25px;font-size:14px;font-weight:650;color:#34445e}.navlinks a:hover{color:var(--orange)}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:9px;padding:12px 19px;background:var(--orange);color:white;font-weight:750;cursor:pointer;transition:.2s}.nav-cta:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 9px 22px #f4771640}.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 11px;color:var(--navy);font-size:21px}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#071d3e 0%,#0b2854 58%,#174b91 100%);color:#fff;padding:88px 0 82px}.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff18;border-radius:50%;width:520px;height:520px;right:-120px;top:-240px}.hero:after{width:390px;height:390px;right:80px;top:-190px}.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:50px;position:relative;z-index:1}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#ffbd86;text-transform:uppercase;font-size:12px;font-weight:800;letter-spacing:2px}.eyebrow:before{content:"";width:27px;height:2px;background:var(--orange)}h1{font-size:clamp(38px,5vw,62px);line-height:1.08;letter-spacing:-1.8px;margin:18px 0}.hero h1 span{color:#ff9a45}.hero p{font-size:17px;color:#d7e3f6;max-width:610px;margin:0 0 28px}.hero-actions{display:flex;gap:13px;flex-wrap:wrap}.btn.secondary{background:transparent;border:1px solid #ffffff70}.hero-note{font-size:12px;color:#b7c8e2;margin-top:23px}.hero-card{background:#fff;color:var(--ink);border-radius:20px;padding:28px;box-shadow:0 24px 65px #0003;transform:rotate(1deg)}.hero-card h3{margin:0 0 7px;color:var(--navy);font-size:20px}.hero-card>p{font-size:13px;color:var(--muted);margin:0 0 18px}.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.quick{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px}.quick b{display:block;color:var(--navy);font-size:14px}.quick small{color:var(--muted);font-size:11px}.quick .ico{font-size:21px;margin-bottom:6px}
+    section{padding:78px 0}.section-head{text-align:center;max-width:720px;margin:0 auto 38px}.kicker{color:var(--orange);font-weight:850;letter-spacing:2px;text-transform:uppercase;font-size:11px}.section-head h2{font-size:clamp(29px,3.4vw,42px);line-height:1.15;color:var(--navy);margin:10px 0 13px;letter-spacing:-.8px}.section-head p{color:var(--muted);margin:0}.services{background:var(--paper)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.service-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:25px;box-shadow:0 5px 20px #0b285408;transition:.22s}.service-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#f6bd91}.service-icon{width:49px;height:49px;border-radius:13px;background:#fff1e6;display:grid;place-items:center;font-size:23px}.service-card h3{color:var(--navy);font-size:18px;margin:17px 0 8px}.service-card p{color:var(--muted);font-size:14px;margin:0 0 14px}.service-card ul{padding-left:18px;margin:0;color:#43536b;font-size:13px}.service-card li{margin:5px 0}.learn{display:inline-block;color:var(--blue);font-size:13px;font-weight:800;margin-top:15px}
+    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}.about-panel{background:linear-gradient(145deg,#0b2854,#174b91);border-radius:20px;padding:35px;color:#fff;min-height:330px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}.about-panel:after{content:"A&A";font-size:110px;font-weight:950;color:#ffffff0d;position:absolute;right:5px;bottom:30px}.about-panel h3{font-size:27px;line-height:1.2;max-width:300px;margin:0}.about-panel p{color:#d6e3f6;max-width:300px;font-size:14px}.pill{display:inline-block;border:1px solid #ffffff50;border-radius:50px;padding:7px 12px;font-size:11px;letter-spacing:1px;text-transform:uppercase;width:max-content}.about-copy h2{font-size:36px;line-height:1.15;color:var(--navy);margin:10px 0 16px}.about-copy p{color:var(--muted)}.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}.check{font-size:14px;font-weight:700;color:#34445e}.check:before{content:"✓";color:var(--orange);font-weight:900;margin-right:9px}
+    .process{background:var(--paper)}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.step{background:#fff;border:1px solid var(--line);padding:22px;border-radius:14px}.step-no{font-size:12px;font-weight:900;color:var(--orange);letter-spacing:1px}.step h3{font-size:16px;color:var(--navy);margin:8px 0}.step p{font-size:13px;color:var(--muted);margin:0}
+    .cta-band{background:#fff7f0;border:1px solid #ffdfc6;border-radius:18px;padding:34px 38px;display:flex;align-items:center;justify-content:space-between;gap:20px}.cta-band h2{color:var(--navy);margin:0 0 6px;font-size:27px}.cta-band p{margin:0;color:var(--muted);font-size:14px}
+    .contact{background:var(--paper)}.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:25px}.contact-info{background:var(--navy);color:#fff;border-radius:17px;padding:30px}.contact-info h3{font-size:23px;margin:0 0 10px}.contact-info>p{color:#c8d7ed;font-size:14px}.contact-line{border-top:1px solid #ffffff26;padding:17px 0;font-size:14px}.contact-line b{display:block;color:#ffb57b;font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}.contact-form{background:#fff;border:1px solid var(--line);border-radius:17px;padding:30px}.contact-form h3{color:var(--navy);margin:0 0 20px;font-size:22px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:800;color:#40516a}.field input,.field select,.field textarea{border:1px solid #dce3ed;border-radius:8px;padding:12px;background:#fff;outline:none;color:var(--ink)}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #174b9115}.field textarea{min-height:110px;resize:vertical}.form-help{font-size:11px;color:var(--muted);margin:10px 0 0}.status{font-size:13px;margin-top:12px;color:var(--blue);min-height:20px}
+    footer{background:#071d3e;color:#d3def0;padding:42px 0 20px}.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:35px}.footer-brand{font-size:18px;font-weight:900;color:#fff}.footer-brand span{color:var(--orange)}footer p,footer a{font-size:13px;color:#b7c8e2}footer h4{color:#fff;margin:0 0 13px}footer a{display:block;margin:8px 0}footer a:hover{color:#ffad70}.copyright{border-top:1px solid #ffffff20;margin-top:30px;padding-top:17px;font-size:12px;color:#8fa5c6;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media(max-width:900px){.navlinks{gap:14px}.hero-grid{grid-template-columns:1fr .8fr;gap:25px}.cards{grid-template-columns:repeat(2,1fr)}.about-grid{gap:30px}.steps{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:700px){.topbar .container{justify-content:center}.nav{height:68px}.brand{min-width:0}.brand svg{width:48px}.brand-name{font-size:14px}.brand-name span{font-size:10px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:white;border-bottom:1px solid var(--line);padding:18px 22px;flex-direction:column;align-items:stretch;gap:15px}.navlinks.open{display:flex}.nav-cta{display:none}.hero{padding:65px 0}.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.hero-card{transform:none}.hero h1{font-size:42px}.cards{grid-template-columns:1fr}.about-panel{min-height:270px}.checks{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.cta-band{align-items:flex-start;flex-direction:column;padding:27px}.footer-grid{grid-template-columns:1fr;gap:20px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+    @media(max-width:420px){.steps{grid-template-columns:1fr}.container{width:min(100% - 28px,1160px)}.hero h1{font-size:36px}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="container"><span>Technology that moves your business forward</span><span>Lucknow, Uttar Pradesh · Serving businesses & institutions</span></div></div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="A&A Techno Solutions home">
+        <svg viewBox="0 0 120 90" role="img" aria-label="A&A logo">
+          <path d="M8 72 43 10 76 72H58L43 43 27 72Z" fill="#0b2854"/>
+          <path d="M61 72 92 18 116 72H99L92 54 82 72Z" fill="#174b91"/>
+          <path d="M7 78Q45 92 92 5" fill="none" stroke="#f47716" stroke-width="7" stroke-linecap="round"/>
+          <path d="M47 72 58 72" stroke="#f47716" stroke-width="5"/>
+          <circle cx="91" cy="12" r="4" fill="#f47716"/><circle cx="103" cy="7" r="3" fill="#174b91"/>
+        </svg>
+        <span class="brand-name">A&A TECHNO<span>SOLUTIONS</span></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="navlinks" id="navLinks">
+        <a href="#home">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#process">Our Process</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Request a Consultation →</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Your technology partner</span>
+          <h1>Innovative Technology.<br><span>Better Tomorrow.</span></h1>
+          <p>A&A Techno Solutions helps organizations work smarter through document digitization, dependable IT support, cloud services and practical software solutions.</p>
+          <div class="hero-actions"><a class="btn" href="#contact">Discuss Your Project →</a><a class="btn secondary" href="#services">Explore Services</a></div>
+          <div class="hero-note">Scanning & Digitization · IT Infrastructure · Software · Consulting</div>
+        </div>
+        <div class="hero-card">
+          <h3>One partner. Connected solutions.</h3>
+          <p>Technology services designed around your operational needs.</p>
+          <div class="quick-grid">
+            <div class="quick"><div class="ico">📄</div><b>Digitization</b><small>Scan, OCR & archive</small></div>
+            <div class="quick"><div class="ico">🖥️</div><b>IT Support</b><small>Devices & networks</small></div>
+            <div class="quick"><div class="ico">☁️</div><b>Cloud Services</b><small>Backup & hosting</small></div>
+            <div class="quick"><div class="ico">⚙️</div><b>Software</b><small>Tools & automation</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head"><span class="kicker">What we do</span><h2>Technology services for real-world work</h2><p>From organizing paper records to supporting everyday IT operations, we bring essential technology services together under one roof.</p></div>
+        <div class="cards">
+          <article class="service-card"><div class="service-icon">📄</div><h3>Scanning & Digitization</h3><p>Convert physical records into organized, accessible digital information.</p><ul><li>Document scanning and PDF processing</li><li>OCR, indexing and data entry</li><li>Quality checks and digital archiving</li></ul><a class="learn" href="#contact" data-service="Scanning & Digitization">Enquire about digitization →</a></article>
+          <article class="service-card"><div class="service-icon">🖥️</div><h3>IT Solutions & Support</h3><p>Keep your workplace technology reliable, secure and productive.</p><ul><li>Desktop, laptop and printer support</li><li>LAN, Wi-Fi and network troubleshooting</li><li>Server support and IT maintenance</li></ul><a class="learn" href="#contact" data-service="IT Solutions & Support">Enquire about IT support →</a></article>
+          <article class="service-card"><div class="service-icon">☁️</div><h3>Cloud Services</h3><p>Plan and manage cloud-based tools for flexible access and continuity.</p><ul><li>Cloud storage and backup planning</li><li>Hosting and migration assistance</li><li>Account, access and service management</li></ul><a class="learn" href="#contact" data-service="Cloud Services">Enquire about cloud services →</a></article>
+          <article class="service-card"><div class="service-icon">⚙️</div><h3>Software Solutions</h3><p>Use practical applications and automation to improve business workflows.</p><ul><li>Websites and custom web applications</li><li>Document and workflow management</li><li>Business tools, testing and maintenance</li></ul><a class="learn" href="#contact" data-service="Software Solutions">Enquire about software →</a></article>
+          <article class="service-card"><div class="service-icon">🤝</div><h3>Consulting Services</h3><p>Make informed technology decisions with structured planning and guidance.</p><ul><li>IT and digitization assessments</li><li>Project planning and documentation</li><li>Technology and process improvement</li></ul><a class="learn" href="#contact" data-service="Consulting Services">Enquire about consulting →</a></article>
+          <article class="service-card"><div class="service-icon">🔐</div><h3>Quality & Process Support</h3><p>Build consistent processes around data handling and technology delivery.</p><ul><li>QC checklists and reporting workflows</li><li>Data handling and access practices</li><li>Project documentation and handover</li></ul><a class="learn" href="#contact" data-service="Quality & Process Support">Discuss your requirements →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-panel"><span class="pill">A practical technology partner</span><h3>Make your operations simpler, more connected and more efficient.</h3><p>We focus on understanding the requirement first, then shaping a clear and workable technology approach.</p></div>
+        <div class="about-copy"><span class="kicker">About A&A</span><h2>Technology should solve problems — not create more.</h2><p>A&A Techno Solutions is a technology services brand focused on digitization, IT support, cloud enablement, software and consulting. Our approach is straightforward: understand your goals, define the scope, plan delivery and communicate clearly at every stage.</p><p>We aim to support government, institutional and private-sector requirements with responsible execution, documentation and quality-focused workflows.</p><div class="checks"><div class="check">Requirement-led approach</div><div class="check">Clear project communication</div><div class="check">Quality-focused delivery</div><div class="check">Practical technology choices</div></div></div>
+      </div>
+    </section>
+
+    <section class="process" id="process">
+      <div class="container"><div class="section-head"><span class="kicker">How we work</span><h2>A clear process from enquiry to delivery</h2><p>Every engagement begins with your requirements and ends with a documented handover.</p></div>
+        <div class="steps">
+          <div class="step"><div class="step-no">STEP 01</div><h3>Understand</h3><p>We discuss your objectives, current setup, scope and expected outcomes.</p></div>
+          <div class="step"><div class="step-no">STEP 02</div><h3>Plan</h3><p>We propose the approach, timeline, resources and deliverables for review.</p></div>
+          <div class="step"><div class="step-no">STEP 03</div><h3>Execute</h3><p>Work is carried out with coordination, progress updates and quality checks.</p></div>
+          <div class="step"><div class="step-no">STEP 04</div><h3>Handover</h3><p>We provide agreed outputs, documentation and next-step support options.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section><div class="container"><div class="cta-band"><div><h2>Have a project in mind?</h2><p>Tell us what you need. We’ll help you identify a practical next step.</p></div><a class="btn" href="#contact">Start a Conversation →</a></div></div></section>
+
+    <section class="contact" id="contact">
+      <div class="container"><div class="section-head"><span class="kicker">Get in touch</span><h2>Let’s discuss your requirement</h2><p>Share a few details and prepare an enquiry for our team.</p></div>
+        <div class="contact-grid">
+          <div class="contact-info"><h3>Contact A&A Techno Solutions</h3><p>For project enquiries, service details, partnerships and support requirements.</p>
+            <div class="contact-line"><b>Location</b>Lucknow, Uttar Pradesh, India</div>
+            <div class="contact-line"><b>Email</b><span id="contactEmailText">YOUR_EMAIL@gmail.com</span></div>
+            <div class="contact-line"><b>Phone / WhatsApp</b><span id="contactPhoneText">+91-XXXXXXXXXX</span></div>
+            <div class="contact-line"><b>Business hours</b>Monday – Saturday · 10:00 AM – 6:00 PM</div>
+          </div>
+          <form class="contact-form" id="contactForm">
+            <h3>Send an enquiry</h3>
+            <div class="form-grid">
+              <div class="field"><label for="name">Your name *</label><input id="name" name="name" required placeholder="Enter your name"></div>
+              <div class="field"><label for="phone">Phone number *</label><input id="phone" name="phone" required inputmode="tel" pattern="[0-9+() -]{8,18}" placeholder="+91"></div>
+              <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com"></div>
+              <div class="field"><label for="service">Service required *</label><select id="service" name="service" required><option value="">Select a service</option><option>Scanning & Digitization</option><option>IT Solutions & Support</option><option>Cloud Services</option><option>Software Solutions</option><option>Consulting Services</option><option>Quality & Process Support</option><option>Other / Multiple services</option></select></div>
+              <div class="field full"><label for="message">Tell us about your requirement *</label><textarea id="message" name="message" required placeholder="Briefly describe your project, location, expected timeline and requirements..."></textarea></div>
+              <div class="field full"><button class="btn" type="submit">Prepare Enquiry Email →</button><p class="form-help">This demo form opens your email app with the enquiry details. It does not store or transmit information on this website.</p><div class="status" id="formStatus" role="status" aria-live="polite"></div></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-brand">A&A <span>TECHNO SOLUTIONS</span></div><p>Innovative Technology. Better Tomorrow.<br>Digitization, IT services and technology solutions for organizations.</p></div>
+      <div><h4>Our Services</h4><a href="#services">Scanning & Digitization</a><a href="#services">IT Solutions & Support</a><a href="#services">Cloud Services</a><a href="#services">Software Solutions</a><a href="#services">Consulting Services</a></div>
+      <div><h4>Explore</h4><a href="#about">About Us</a><a href="#process">Our Process</a><a href="#contact">Contact</a><a href="#home">Back to top ↑</a></div>
+    </div>
+    <div class="copyright"><span>© <span id="year"></span> A&A Techno Solutions. All rights reserved.</span><span>Lucknow, Uttar Pradesh, India</span></div>
+  </div></footer>
+
+  <script>
+    // EDIT THESE TWO VALUES before publishing the website.
+    const BUSINESS_EMAIL = "YOUR_EMAIL@gmail.com";
+    const BUSINESS_PHONE = "+91-XXXXXXXXXX";
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("contactEmailText").textContent = BUSINESS_EMAIL;
+    document.getElementById("contactPhoneText").textContent = BUSINESS_PHONE;
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.textContent = open ? "×" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.textContent = "☰";
+    }));
+    document.querySelectorAll("[data-service]").forEach(link => link.addEventListener("click", () => {
+      document.getElementById("service").value = link.dataset.service;
+    }));
+    document.getElementById("contactForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      if (BUSINESS_EMAIL === "YOUR_EMAIL@gmail.com") {
+        document.getElementById("formStatus").textContent = "Please update BUSINESS_EMAIL in the website code with your real business Gmail address before using the enquiry form.";
+        return;
+      }
+      const data = new FormData(form);
+      const subject = encodeURIComponent("Website enquiry — " + data.get("service"));
+      const body = encodeURIComponent(
+        "Name: " + data.get("name") + "\nPhone: " + data.get("phone") +
+        "\nEmail: " + (data.get("email") || "Not provided") +
+        "\nService: " + data.get("service") + "\n\nRequirement:\n" + data.get("message")
+      );
+      document.getElementById("formStatus").textContent = "Opening your email application…";
+      window.location.href = `mailto:${BUSINESS_EMAIL}?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>

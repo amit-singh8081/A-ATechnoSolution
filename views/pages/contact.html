@@ -1,0 +1,97 @@
+<!--
+title: Contact Us
+description: Contact A&A Techno Solutions in Lucknow for digitization, IT support, cloud, software and consulting enquiries. Send us your requirement and we'll respond within one business day.
+-->
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Contact</span></nav>
+    <h1>Let’s discuss your requirement</h1>
+    <p>Share a few details about your project and our team will get back to you, usually within one business day.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-grid">
+    <aside class="contact-info">
+      <h2>Contact {{siteName}}</h2>
+      <p>For project enquiries, service details, partnerships and support requirements.</p>
+      <ul class="contact-lines">
+        <li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-pin"></use></svg><div><b>Location</b><span>{{address}}</span></div></li>
+        <li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-mail"></use></svg><div><b>Email</b><a href="mailto:{{email}}">{{email}}</a></div></li>
+        <li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-phone"></use></svg><div><b>Phone</b><a href="tel:{{phoneLink}}">{{phone}}</a></div></li>
+        {{{whatsappLine}}}
+        <li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-clock"></use></svg><div><b>Business hours</b><span>{{hours}}</span></div></li>
+      </ul>
+      <div class="contact-note">
+        <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-lock"></use></svg>
+        <p>Your details are used only to respond to your enquiry. See our <a href="/privacy">Privacy Policy</a>.</p>
+      </div>
+    </aside>
+
+    <div class="form-card">
+      <form class="contact-form" id="contactForm" action="/api/enquiries" method="post" novalidate>
+        <h2>Send an enquiry</h2>
+        <p class="form-intro">Fields marked <span class="req">*</span> are required.</p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Your name <span class="req">*</span></label>
+            <input id="name" name="name" autocomplete="name" required minlength="2" maxlength="100" placeholder="Enter your full name">
+            <p class="field-error" id="name-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="phone">Phone number <span class="req">*</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required inputmode="tel" maxlength="25" pattern="[0-9+()\-.\s]{8,25}" placeholder="+91 98765 43210">
+            <p class="field-error" id="phone-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com">
+            <p class="field-error" id="email-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="organization">Organisation</label>
+            <input id="organization" name="organization" autocomplete="organization" maxlength="150" placeholder="Company / institution (optional)">
+            <p class="field-error" id="organization-error" aria-live="polite"></p>
+          </div>
+          <div class="field full">
+            <label for="service">Service required <span class="req">*</span></label>
+            <select id="service" name="service" required>
+              <option value="">Select a service</option>
+              {{{serviceOptions}}}
+            </select>
+            <p class="field-error" id="service-error" aria-live="polite"></p>
+          </div>
+          <div class="field full">
+            <label for="message">Tell us about your requirement <span class="req">*</span></label>
+            <textarea id="message" name="message" required minlength="10" maxlength="5000" placeholder="Briefly describe your project, location, expected timeline and requirements…"></textarea>
+            <div class="field-meta"><p class="field-error" id="message-error" aria-live="polite"></p><span class="counter" id="messageCounter">0 / 5000</span></div>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="website">Leave this field empty</label>
+            <input id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="field full">
+            <label class="consent"><input type="checkbox" id="consent" name="consent" required> <span>I agree to be contacted about this enquiry and accept the <a href="/privacy" target="_blank">Privacy Policy</a>. <span class="req">*</span></span></label>
+            <p class="field-error" id="consent-error" aria-live="polite"></p>
+          </div>
+          <div class="field full">
+            <button class="btn btn-lg btn-block" type="submit" id="submitBtn">
+              <span class="btn-label">Send enquiry</span>
+              <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow"></use></svg>
+            </button>
+            <div class="form-status" id="formStatus" role="alert" aria-live="assertive"></div>
+          </div>
+        </div>
+      </form>
+
+      <div class="form-success" id="formSuccess" hidden tabindex="-1">
+        <div class="success-icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-check"></use></svg></div>
+        <h2>Thank you, your enquiry has been sent!</h2>
+        <p>Our team will review your requirement and contact you shortly, usually within one business day.</p>
+        <p class="reference">Your reference number: <b id="refNumber"></b></p>
+        <p class="muted small">Please keep this for future communication. For urgent requirements, call <a href="tel:{{phoneLink}}">{{phone}}</a>.</p>
+        <button class="btn btn-outline" type="button" id="newEnquiryBtn">Send another enquiry</button>
+      </div>
+    </div>
+  </div>
+</section>

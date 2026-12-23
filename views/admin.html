@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin · {{siteName}}</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/admin.css?v={{v}}">
+  <script src="/assets/js/admin.js?v={{v}}" defer></script>
+</head>
+<body>
+  <!-- Login -->
+  <main class="login-wrap" id="loginView" hidden>
+    <form class="login-card" id="loginForm" novalidate>
+      <img src="/assets/img/logo.svg" alt="" width="72" height="54">
+      <h1>Admin sign in</h1>
+      <p>{{siteName}} · Enquiry management</p>
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <div class="alert" id="loginError" role="alert" hidden></div>
+      <button class="btn btn-primary btn-block" type="submit" id="loginBtn">Sign in</button>
+      <a class="back-link" href="/">← Back to website</a>
+    </form>
+  </main>
+
+  <!-- Dashboard -->
+  <div class="app" id="appView" hidden>
+    <header class="topnav">
+      <div class="topnav-inner">
+        <a class="brand" href="/admin"><img src="/assets/img/logo.svg" alt="" width="40" height="30"><span>{{siteName}} <small>Admin</small></span></a>
+        <div class="topnav-actions">
+          <a class="btn btn-ghost" href="/" target="_blank" rel="noopener">View site</a>
+          <span class="user" id="userName"></span>
+          <button class="btn btn-ghost" id="logoutBtn" type="button"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-logout"></use></svg>Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1>Enquiries</h1>
+          <p class="muted">Messages submitted through the website contact form.</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-light" id="refreshBtn" type="button"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-refresh"></use></svg>Refresh</button>
+          <a class="btn btn-primary" id="exportBtn" href="/api/admin/enquiries.csv"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-download"></use></svg>Export CSV</a>
+        </div>
+      </div>
+
+      <div class="notice" id="mailNotice" hidden>
+        Email notifications are <b>off</b>. New enquiries are saved here, but no alert emails are sent. Configure SMTP in <code>.env</code> to enable them.
+      </div>
+
+      <div class="toolbar">
+        <div class="tabs" role="tablist" id="statusTabs">
+          <button role="tab" data-status="" aria-selected="true">All <span class="count" data-count="total">0</span></button>
+          <button role="tab" data-status="new">New <span class="count" data-count="new">0</span></button>
+          <button role="tab" data-status="in_progress">In progress <span class="count" data-count="in_progress">0</span></button>
+          <button role="tab" data-status="closed">Closed <span class="count" data-count="closed">0</span></button>
+          <button role="tab" data-status="spam">Spam <span class="count" data-count="spam">0</span></button>
+        </div>
+        <div class="search">
+          <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-search"></use></svg>
+          <input type="search" id="searchInput" placeholder="Search name, phone, email, reference…" aria-label="Search enquiries">
+        </div>
+      </div>
+
+      <div class="card table-card">
+        <div class="spam-bar" id="spamBar" hidden>
+          <span>Enquiries flagged automatically as spam (honeypot or too-fast submission). Review before deleting.</span>
+          <button class="btn btn-danger-light" id="deleteSpamBtn" type="button"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-trash"></use></svg>Delete all spam</button>
+        </div>
+        <div class="table-scroll">
+          <table class="table">
+            <thead>
+              <tr><th>Received</th><th>Reference</th><th>Name</th><th>Contact</th><th>Service</th><th>Status</th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="empty" id="emptyState" hidden>
+          <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-mail"></use></svg>
+          <p>No enquiries found.</p>
+        </div>
+        <div class="pager">
+          <span id="pagerInfo" class="muted"></span>
+          <div>
+            <button class="btn btn-light btn-sm" id="prevBtn" type="button">Previous</button>
+            <button class="btn btn-light btn-sm" id="nextBtn" type="button">Next</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Enquiry detail -->
+  <dialog class="drawer" id="detail" aria-labelledby="dName">
+    <form method="dialog" class="drawer-head">
+      <div>
+        <span class="ref" id="dRef"></span>
+        <h2 id="dName"></h2>
+        <span class="muted small" id="dDate"></span>
+      </div>
+      <button class="icon-btn" value="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-close"></use></svg></button>
+    </form>
+    <div class="drawer-body">
+      <div class="quick-actions" id="dActions"></div>
+      <dl class="meta">
+        <div><dt>Phone</dt><dd id="dPhone"></dd></div>
+        <div><dt>Email</dt><dd id="dEmail"></dd></div>
+        <div><dt>Organisation</dt><dd id="dOrg"></dd></div>
+        <div><dt>Service</dt><dd id="dService"></dd></div>
+      </dl>
+      <h3>Requirement</h3>
+      <div class="message" id="dMessage"></div>
+
+      <form id="updateForm" class="update-form">
+        <label for="dStatus">Status</label>
+        <select id="dStatus" name="status">
+          <option value="new">New</option>
+          <option value="in_progress">In progress</option>
+          <option value="closed">Closed</option>
+          <option value="spam">Spam</option>
+        </select>
+        <label for="dNotes">Internal notes</label>
+        <textarea id="dNotes" name="notes" rows="5" maxlength="5000" placeholder="Follow-up notes, quotation details, next steps…"></textarea>
+        <div class="update-actions">
+          <button class="btn btn-primary" type="submit">Save changes</button>
+          <button class="btn btn-danger-light" type="button" id="deleteBtn"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-trash"></use></svg>Delete</button>
+        </div>
+        <p class="muted small" id="dMeta"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

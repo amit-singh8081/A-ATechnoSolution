@@ -1,0 +1,9 @@
+{
+  "name": "A&A Techno Solutions",
+  "short_name": "A&A Techno",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }],
+  "theme_color": "#0b2854",
+  "background_color": "#ffffff",
+  "display": "browser",
+  "start_url": "/"
+}
